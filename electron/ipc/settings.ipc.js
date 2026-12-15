@@ -22,7 +22,7 @@ function problem(next) {
 }
 
 // Only a built app can be added to the Windows start-up list.
-const view = () => ({ settings: settings.load(), canStartWithWindows: app.isPackaged });
+const view = () => ({ settings: settings.load(), canStartWithWindows: app.isPackaged, version: app.getVersion() });
 
 function update(changes) {
   const before = settings.load();

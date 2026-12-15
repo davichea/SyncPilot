@@ -44,6 +44,7 @@ export function SettingsPage({ store, copyFolders }: Props) {
         <div>
           <h1 className="text-2xl font-bold">Settings</h1>
           <p className="text-sm text-zinc-500">Let the app work by itself. The computer must be on, and the app open.</p>
+          <p className="mt-1 text-sm font-medium text-blue-600">Version {store.version}. Updates install automatically.</p>
         </div>
 
         <Card title="Automatic copy">

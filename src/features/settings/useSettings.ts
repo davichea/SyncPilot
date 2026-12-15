@@ -4,11 +4,13 @@ import type { Settings } from '../../shared/types';
 export function useSettings() {
   const [saved, setSaved] = useState<Settings | null>(null);
   const [canStartWithWindows, setCanStart] = useState(false);
+  const [version, setVersion] = useState('');
 
   useEffect(() => {
     window.copier.getSettings().then((view) => {
       setSaved(view.settings);
       setCanStart(view.canStartWithWindows);
+      setVersion(view.version);
     });
   }, []);
 
@@ -18,7 +20,7 @@ export function useSettings() {
     return view.error ?? '';
   }
 
-  return { saved, canStartWithWindows, save };
+  return { saved, canStartWithWindows, version, save };
 }
 
 export type SettingsStore = ReturnType<typeof useSettings>;

@@ -48,6 +48,7 @@ export interface Settings {
 export interface SettingsView {
   settings: Settings;
   canStartWithWindows: boolean;
+  version: string;
   error?: string;
 }
 
