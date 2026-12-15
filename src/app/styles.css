@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply overflow-hidden bg-zinc-100 text-zinc-800 antialiased select-none;
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+
+/* White card */
+@utility card {
+  @apply rounded-xl border border-zinc-200 bg-white shadow-xs;
+}
+
+/* Parts of the top bar that move the window when dragged */
+@utility drag { -webkit-app-region: drag; }
+@utility no-drag { -webkit-app-region: no-drag; }

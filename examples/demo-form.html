@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo form</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 420px; margin: 40px auto; }
+    label { display: block; margin-bottom: 12px; }
+    input, button { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h2>Demo form</h2>
+  <form>
+    <label>Name <input name="name" required></label>
+    <label>Amount <input name="amount" type="number" required></label>
+    <button>Submit</button>
+  </form>
+  <ul id="saved"></ul>
+  <script>
+    document.querySelector('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const item = document.createElement('li');
+      item.textContent = data.get('name') + ' - ' + data.get('amount');
+      document.getElementById('saved').append(item);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
