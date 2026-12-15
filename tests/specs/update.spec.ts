@@ -1,21 +1,27 @@
 import { expect, test } from '../fixtures/app';
 
 // Sends the screen what the updater would send.
-test('shows a loading screen at start, and only a small bar later', async ({ app, window }, testInfo) => {
+test('a forced update covers the app and has nothing to click', async ({ app, window }, testInfo) => {
   await expect(window.locator('main')).toBeVisible();
   const send = (status: object) =>
-    app.evaluate(({ BrowserWindow }, data) => BrowserWindow.getAllWindows()[0].webContents.send('update-status', data), { version: '9.9.9', ...status });
-  const loading = window.getByRole('dialog', { name: 'App update' });
+    app.evaluate(({ BrowserWindow }, data) => BrowserWindow.getAllWindows()[0].webContents.send('update-status', data),
+      { from: '1.0.0', version: '9.9.9', ...status });
+  const popup = window.getByRole('dialog', { name: 'App update' });
 
-  await send({ phase: 'downloading', percent: 42, auto: true });
-  await expect(loading.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '42');
-  await window.screenshot({ path: testInfo.outputPath('loading.png') });
+  await send({ phase: 'downloading', percent: 42 });
+  await expect(popup.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '42');
+  await expect(popup.getByRole('button')).toHaveCount(0);
+  await window.keyboard.press('Escape');
+  await window.keyboard.press('Escape');
+  await expect(popup).toBeVisible();
+  await window.screenshot({ path: testInfo.outputPath('downloading.png') });
 
-  await send({ phase: 'installing', percent: 100, auto: true });
-  await expect(loading).toContainText('Installing');
-  await expect(loading.getByRole('button')).toHaveCount(0);
+  await send({ phase: 'installing', percent: 100 });
+  await expect(popup).toContainText('Installing');
+  await window.screenshot({ path: testInfo.outputPath('installing.png') });
 
-  await send({ phase: 'ready', percent: 100, auto: false });
-  await expect(loading).toBeHidden();
-  await expect(window.getByRole('button', { name: 'Restart now' })).toBeVisible();
+  // A running job is not interrupted.
+  await send({ phase: 'waiting', percent: 100 });
+  await expect(popup).toBeHidden();
+  await expect(window.getByRole('status').filter({ hasText: 'as soon as your job is finished' })).toBeVisible();
 });

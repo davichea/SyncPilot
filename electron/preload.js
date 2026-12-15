@@ -19,8 +19,6 @@ contextBridge.exposeInMainWorld('copier', {
   onCsxDone: listen('csx-done'),
 
   getUpdate: () => ipcRenderer.invoke('update-get'),
-  installUpdate: () => ipcRenderer.invoke('update-install'),
-  postponeUpdate: () => ipcRenderer.invoke('update-later'),
   onUpdate: listen('update-status'),
 
   getSettings: () => ipcRenderer.invoke('settings-get'),
