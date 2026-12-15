@@ -20,6 +20,7 @@ contextBridge.exposeInMainWorld('copier', {
 
   getUpdate: () => ipcRenderer.invoke('update-get'),
   installUpdate: () => ipcRenderer.invoke('update-install'),
+  postponeUpdate: () => ipcRenderer.invoke('update-later'),
   onUpdate: listen('update-status'),
 
   getSettings: () => ipcRenderer.invoke('settings-get'),
