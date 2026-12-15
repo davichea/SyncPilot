@@ -7,6 +7,7 @@ import { useCsx } from '../features/csx/useCsx';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { useSettings } from '../features/settings/useSettings';
+import { UpdateScreen } from '../features/update/UpdateScreen';
 import { StatusBar } from '../shared/components/StatusBar';
 import { TopBar, type Page } from '../shared/components/TopBar';
 import type { Settings } from '../shared/types';
@@ -46,6 +47,7 @@ export function App() {
         {page === 'settings' && <SettingsPage store={settings} copyFolders={{ source, destination }} />}
       </main>
       {copier.busy && page !== 'copy' && <StatusBar job={copier.job} onOpen={() => open('copy')} />}
+      <UpdateScreen />
     </div>
   );
 }

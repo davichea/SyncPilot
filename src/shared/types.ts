@@ -52,6 +52,12 @@ export interface SettingsView {
   error?: string;
 }
 
+export interface UpdateStatus {
+  phase: 'none' | 'downloading' | 'ready' | 'waiting' | 'installing';
+  version: string;
+  percent: number;
+}
+
 type Listen<T = void> = (callback: (data: T) => void) => void;
 type CsxResult = { text?: string; error?: string };
 
@@ -72,6 +78,10 @@ declare global {
       onCsxStarted: Listen;
       onCsxStep: Listen<CsxStep>;
       onCsxDone: Listen<CsxResult>;
+
+      getUpdate(): Promise<UpdateStatus>;
+      installUpdate(): Promise<void>;
+      onUpdate: Listen<UpdateStatus>;
 
       getSettings(): Promise<SettingsView>;
       saveSettings(changes: Partial<Settings>): Promise<SettingsView>;

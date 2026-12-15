@@ -18,6 +18,10 @@ contextBridge.exposeInMainWorld('copier', {
   onCsxStep: listen('csx-step'),
   onCsxDone: listen('csx-done'),
 
+  getUpdate: () => ipcRenderer.invoke('update-get'),
+  installUpdate: () => ipcRenderer.invoke('update-install'),
+  onUpdate: listen('update-status'),
+
   getSettings: () => ipcRenderer.invoke('settings-get'),
   saveSettings: (changes) => ipcRenderer.invoke('settings-save', changes),
 });

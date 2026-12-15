@@ -38,7 +38,7 @@ if (!app.requestSingleInstanceLock()) {
     const context = { win, tray: createTray({ show, cancelCopy }) };
     registerIpc(context);
     startScheduler(context);
-    startUpdater();
+    startUpdater(context);
   });
   app.on('before-quit', () => {
     quitting = true;
