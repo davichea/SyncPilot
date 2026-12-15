@@ -27,7 +27,8 @@ async function askToRestart(version) {
   if (response !== 0) return;
   // A job can start while the question is open.
   if (busy()) return void setTimeout(() => askToRestart(version), WAIT_FOR_JOB_MS);
-  autoUpdater.quitAndInstall();
+  // Install without the setup windows, then open the app again.
+  autoUpdater.quitAndInstall(true, true);
 }
 
 function startUpdater() {
